@@ -1,6 +1,7 @@
 // Japanese: the English text of a settings page and its translation, one pair to a line (Core/SGLanguage.h).
 // Machine translated and not yet checked by a speaker. scripts/check-languages.py reads this file.
 const char *const SGLanguage_ja[] = {
+    "Dislike button", "低評価ボタン",
     "Queue in the player", "プレーヤーにキューを表示",
     "The queue button shows it in place of the cover", "キューボタンで、カバーの代わりに表示します",
     "Nothing plays after this", "この後に再生する曲はありません",

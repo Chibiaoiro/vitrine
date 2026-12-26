@@ -1,6 +1,7 @@
 // Italian: the English text of a settings page and its translation, one pair to a line (Core/SGLanguage.h).
 // Machine translated and not yet checked by a speaker. scripts/check-languages.py reads this file.
 const char *const SGLanguage_it[] = {
+    "Dislike button", "Pulsante Non mi piace",
     "Queue in the player", "Coda nel player",
     "The queue button shows it in place of the cover", "Il pulsante della coda la mostra al posto della copertina",
     "Nothing plays after this", "Dopo non c'è altro",

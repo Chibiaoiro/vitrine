@@ -253,6 +253,11 @@ void SGRPlayerPaintCover(UIView *stack);
 #define SGRKeyPlayerHideShuffle @"spotifyglass.redesign.player.hideShuffle"
 #define SGRKeyPlayerHideRepeat @"spotifyglass.redesign.player.hideRepeat"
 
+// Spotify's "Don't play this" X in the title row (PlayerHeader.x), switched off under On the player beside Shuffle
+// and Repeat. Shown until switched off, read at launch. The button's arranged view is hidden, as Spotify itself
+// keeps buttons hidden in that row, so the add button moves into its place.
+#define SGRKeyPlayerHideDislike @"spotifyglass.redesign.player.hideDislike"
+
 // Spotify's icons in the footer row (PlayerFooter.x, DJPlayer.x): Connect and the queue keep Spotify's own glyphs
 // instead of the Music app's, Lyrics and the AI DJ's Queue draw Spotify's Encore glyphs, and the AI DJ's button keeps
 // its blue disc instead of the waveform. Off until switched on, read at launch.

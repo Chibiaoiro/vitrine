@@ -264,7 +264,8 @@ UIViewController *SGPlayerSettingsPage(void) {
     // rows and the controls among these. The mini player's settings are on Tab bar & mini player.
     if (!native) return SGRPlayerSettingsPage(@[speed, sleepTimerSection()],
         SGSection(@"On the player", @[SGNeedsRestart(SGShownRow(@"Shuffle", nil, SGRKeyPlayerHideShuffle)),
-                                      SGNeedsRestart(SGShownRow(@"Repeat", nil, SGRKeyPlayerHideRepeat)), video, tilt]),
+                                      SGNeedsRestart(SGShownRow(@"Repeat", nil, SGRKeyPlayerHideRepeat)),
+                                      SGNeedsRestart(SGShownRow(@"Dislike button", nil, SGRKeyPlayerHideDislike)), video, tilt]),
         @[taps, pip, lossless]);
     NSMutableArray<SGModSection *> *sections = [NSMutableArray arrayWithObjects:speed, sleepTimerSection(), taps, SGSection(nil, @[
         SGWithTile(SGIndexedPageRow(@"Queue & devices", ^UIViewController *{ return SGQueueSettingsPage(); }), @"text.line.first.and.arrowtriangle.forward", UIColor.systemIndigoColor),

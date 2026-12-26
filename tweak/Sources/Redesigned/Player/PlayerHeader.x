@@ -27,7 +27,7 @@
 #import "Shared/Player/PlayerState.h"
 #import "Shared/VitrineDJ/VitrineDJ.h"
 
-static char kHeadingKey, kHeadingTouchKey, kCloseKey, kMoreKey, kNameKey, kGrabberKey, kTouchKey, kRowMoreKey, kPressKey, kRefuseKey;
+static char kHeadingKey, kHeadingTouchKey, kCloseKey, kMoreKey, kNameKey, kGrabberKey, kTouchKey, kRowMoreKey, kPressKey, kRefuseKey, kBanKey;
 
 static const CGFloat kBarWidth = 60, kBarHeight = 4;
 static const CGFloat kBarMiddle = 9;      // below the header row's top
@@ -44,6 +44,7 @@ static const CGFloat kRefusePlain = 24, kRefuseThin = 23.5;   // as SGRPlainChec
 
 static __weak UIView *sg_header;
 static __weak UIView *sg_info;
+static BOOL sg_hideDislike;   // read at launch (SGRKeyPlayerHideDislike)
 static BOOL sg_infoOfDJ;
 static void (*sg_watchMenu)(UIView *);
 
@@ -289,6 +290,15 @@ static void placeMore(void) {
         return;
     }
     fade(spotify, header, YES);
+    // Spotify's "Don't play this" X, switched off under On the player: its arranged view hidden, as Spotify keeps
+    // buttons hidden in this row, so the stack closes over its place. Spotify shows it again for a new song, and
+    // the layout pass that follows hides it again. The DJ's unit has the mod's own X instead (placeRefuse).
+    if (sg_hideDislike && !sg_infoOfDJ) {
+        UIView *ban = SGRFindByIdentifier(info, @"feedback_headunit_right_ban_button_accessibility_identifier", &kBanKey);
+        UIView *holder = ban;
+        while (holder && holder.superview != row) holder = holder.superview;
+        if (holder && !holder.hidden) holder.hidden = YES;
+    }
     BOOL shown = shownIn(spotify, header);
     NSDirectionalEdgeInsets margins = NSDirectionalEdgeInsetsMake(0, 0, 0, shown ? kMoreRoom : 0);
     if (!row.layoutMarginsRelativeArrangement || !NSDirectionalEdgeInsetsEqualToDirectionalEdgeInsets(row.directionalLayoutMargins, margins)) {
@@ -369,6 +379,7 @@ static void headerLaidOut(UIViewController *unit, void (*watchMenu)(UIView *)) {
 
 %ctor {
     if (!SGRedesignedUI()) return;
+    sg_hideDislike = SGHidden(SGRKeyPlayerHideDislike);
     %init;
     Class djHeader = SGRDJClass(@"DJMHeaderElementsUnitViewController");
     if (djHeader) { %init(SGRDJHeaderHooks, SGRDJHeaderUnit = djHeader); }

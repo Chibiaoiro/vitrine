@@ -1,6 +1,7 @@
 // Spanish: the English text of a settings page and its translation, one pair to a line (Core/SGLanguage.h).
 // Machine translated and not yet checked by a speaker. scripts/check-languages.py reads this file.
 const char *const SGLanguage_es[] = {
+    "Dislike button", "Botón No me gusta",
     "Queue in the player", "Cola en el reproductor",
     "The queue button shows it in place of the cover", "El botón de la cola la muestra en lugar de la carátula",
     "Nothing plays after this", "No hay nada más después",

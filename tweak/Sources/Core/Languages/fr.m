@@ -1,6 +1,7 @@
 // French: the English text of a settings page and its translation, one pair to a line (Core/SGLanguage.h).
 // Machine translated and not yet checked by a speaker. scripts/check-languages.py reads this file.
 const char *const SGLanguage_fr[] = {
+    "Dislike button", "Bouton Je n'aime pas",
     "Queue in the player", "File d'attente dans le lecteur",
     "The queue button shows it in place of the cover", "Le bouton de la file d'attente l'affiche à la place de la pochette",
     "Nothing plays after this", "Rien n'est prévu ensuite",
