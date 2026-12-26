@@ -274,6 +274,39 @@ static void placeRefuse(UIStackView *row, UIView *info, BOOL mirrored) {
     refuse.frame = CGRectMake(middle - kMoreTouch / 2, CGRectGetMidY(at) - kMoreTouch / 2, kMoreTouch, kMoreTouch);
 }
 
+// Spotify's "Don't play this" X, switched off under On the player. Its arranged view is hidden, as Spotify keeps
+// buttons hidden in the title row, so the stack closes over its place; the button itself is suppressed too, so a
+// state render that shows the holder again still draws nothing. Spotify can show the X with no layout pass of
+// either unit around it (a recommended song arriving), so the button's own layout hides it as well, the way
+// SGRPlainCheck.x draws its cross there. The DJ's unit has the mod's own X instead (placeRefuse), with another
+// identifier, so it is untouched.
+static NSString *const kBanId = @"feedback_headunit_right_ban_button_accessibility_identifier";
+
+static void hideDislikeButton(UIView *ban) {
+    if (!ban) return;
+    SGRSuppress(ban);
+    UIView *holder = ban;
+    while (holder && ![holder.superview isKindOfClass:UIStackView.class]) holder = holder.superview;
+    if (holder && !holder.hidden) holder.hidden = YES;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        SGLog(@"redesign player: the dislike button hidden, holder %@", holder ? NSStringFromClass(holder.class) : @"none");
+    });
+}
+
+static void hideDislikeIn(UIView *info) {
+    hideDislikeButton(SGRFindByIdentifier(info, kBanId, &kBanKey));
+}
+
+%hook _TtCCE16Encore_ButtonKitO16EncoreFoundation6Encore6Button8Tertiary
+- (void)layoutSubviews {
+    %orig;
+    if (!sg_hideDislike) return;
+    UIView *view = (UIView *)self;
+    if ([view.accessibilityIdentifier isEqualToString:kBanId]) hideDislikeButton(view);
+}
+%end
+
 // From the passes of both units, whichever comes last: the ⋯ needs Spotify's from the one and the row from the other.
 static void placeMore(void) {
     UIView *header = sg_header, *info = sg_info;
@@ -290,15 +323,7 @@ static void placeMore(void) {
         return;
     }
     fade(spotify, header, YES);
-    // Spotify's "Don't play this" X, switched off under On the player: its arranged view hidden, as Spotify keeps
-    // buttons hidden in this row, so the stack closes over its place. Spotify shows it again for a new song, and
-    // the layout pass that follows hides it again. The DJ's unit has the mod's own X instead (placeRefuse).
-    if (sg_hideDislike && !sg_infoOfDJ) {
-        UIView *ban = SGRFindByIdentifier(info, @"feedback_headunit_right_ban_button_accessibility_identifier", &kBanKey);
-        UIView *holder = ban;
-        while (holder && holder.superview != row) holder = holder.superview;
-        if (holder && !holder.hidden) holder.hidden = YES;
-    }
+    if (sg_hideDislike && !sg_infoOfDJ) hideDislikeIn(info);
     BOOL shown = shownIn(spotify, header);
     NSDirectionalEdgeInsets margins = NSDirectionalEdgeInsetsMake(0, 0, 0, shown ? kMoreRoom : 0);
     if (!row.layoutMarginsRelativeArrangement || !NSDirectionalEdgeInsetsEqualToDirectionalEdgeInsets(row.directionalLayoutMargins, margins)) {
